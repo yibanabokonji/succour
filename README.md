@@ -1,2 +1,28 @@
-# succour-
-succour : a community emergency alert app that works hand in hand with emergency services and nearby neighbours, so help reaches you faster.
+# Succour
+
+A community emergency alert app that works hand in hand with emergency services and nearby neighbours, so help reaches you faster.
+
+## How it works
+
+1. Register and log in
+2. Tap Police, Medical, Fire or Domestic Violence on the dashboard
+3. People within 200 m are alerted, along with the relevant emergency service
+4. Neighbours are told to stay safe and call for help, not to approach
+
+## Safety by design
+
+- Hold-to-confirm buttons to prevent false alarms
+- Only the approximate distance is shared with neighbours
+- Domestic violence alerts go only to police and trusted contacts, never to neighbours
+
+## Tech
+
+Python, JavaScript, HTML/CSS, SQL
+
+## Status
+
+In development
+
+## Author
+
+Built by Konji Yibanabo
