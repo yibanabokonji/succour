@@ -11,7 +11,7 @@ A community emergency alert app that works hand in hand with emergency services 
 
 ## Safety by design
 
-- Hold-to-confirm buttons to prevent false alarms
+- Tap and 5-second countdown with a Cancel button to prevent false alarms
 - Only the approximate distance is shared with neighbours
 - Domestic violence alerts go only to police and trusted contacts, never to neighbours
 
