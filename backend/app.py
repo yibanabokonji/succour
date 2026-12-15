@@ -1,7 +1,7 @@
 from flask import Flask, jsonify, request
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-from werkzeug.security import generate_password_hash
+from werkzeug.security import check_password_hash, generate_password_hash
 
 from models import Base, User
 
@@ -41,6 +41,27 @@ def register():
     session.close()
 
     return jsonify({"message": "Registered", "user_id": user_id}), 201
+
+
+@app.route("/login", methods=["POST"])
+def login():
+    data = request.get_json() or {}
+
+    if not data.get("phone") or not data.get("password"):
+        return jsonify({"error": "Phone and password are required"}), 400
+
+    session = Session()
+    user = session.query(User).filter_by(phone=data["phone"]).first()
+
+    if user is None or not check_password_hash(user.password_hash, data["password"]):
+        session.close()
+        return jsonify({"error": "Wrong phone number or password"}), 401
+
+    user_id = user.id
+    name = user.name
+    session.close()
+
+    return jsonify({"message": "Logged in", "user_id": user_id, "name": name}), 200
 
 
 if __name__ == "__main__":
