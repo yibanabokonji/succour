@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Succour mockup</title>
+<meta name="claude:search" content="A clickable phone mockup of Succour, a community emergency alert app. You can walk through registration, login, the four alert buttons with a five-second cancel countdown, the alert sent screen, the neighbour alert view and trusted contacts. It looks like a dark, calm safety app with colour-coded alert types.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f1ee;--card:#fff;--ink:#16202b;--mute:#5d6875;--line:#d9d6d1;--police:#2f5fd0;--medical:#1f8a5b;--fire:#d4622a;--dv:#7a4bb5;--ok:#1f8a5b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1620;--card:#18222f;--ink:#eef1f4;--mute:#9aa6b3;--line:#2a3646}}
+:root[data-theme="dark"]{--bg:#0f1620;--card:#18222f;--ink:#eef1f4;--mute:#9aa6b3;--line:#2a3646}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:999px;font-size:14px}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:430px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:26px;margin:4px 0 4px}
+p.sub{color:var(--mute);margin:0 0 18px}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+input{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:16px}
+.row{display:flex;align-items:center;gap:10px;margin:14px 0}
+.row input{width:auto}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-size:17px;font-weight:600;margin-top:18px}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;padding:10px 0;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.big{border:0;border-radius:18px;color:#fff;font-size:19px;font-weight:700;padding:34px 8px;min-height:130px}
+.big small{display:block;font-weight:400;font-size:13px;opacity:.9;margin-top:6px}
+.c-police{background:var(--police)}.c-medical{background:var(--medical)}.c-fire{background:var(--fire)}.c-dv{background:var(--dv)}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.count{font-size:110px;font-weight:700;text-align:center;line-height:1;margin:24px 0 8px}
+.center{text-align:center}
+.tag{display:inline-block;padding:4px 12px;border-radius:999px;color:#fff;font-size:14px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.who{padding:8px 0;border-bottom:1px solid var(--line)}
+.who:last-child{border:0}
+.hint{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--mute);margin-bottom:16px}
+.screen{display:none}.screen.on{display:block}
+</style>
+</head>
+<body>
+<nav class="tabs" id="tabs"></nav>
+<main>
+<div class="hint">This is a mockup of the screens you planned. Nothing is sent anywhere.</div>
+
+<section class="screen" id="register">
+<h1>Create account</h1><p class="sub">Join your community’s alert network.</p>
+<label>Name</label><input placeholder="Your name">
+<label>Phone number</label><input type="tel" placeholder="e.g. 079 000 0000">
+<label>Password</label><input type="password" placeholder="Choose a password">
+<label>Home area</label><input placeholder="e.g. Khayelitsha">
+<label>Emergency contact (optional)</label><input placeholder="Name and phone number">
+<div class="row"><input type="checkbox" id="loc" checked><span>Share my location when I send an alert</span></div>
+<p class="note">Without location, only police and your trusted contacts can be alerted.</p>
+<button class="btn" onclick="go('login')">Register</button>
+</section>
+
+<section class="screen" id="login">
+<h1>Log in</h1><p class="sub">Welcome back.</p>
+<label>Phone number</label><input type="tel" placeholder="Phone number">
+<label>Password</label><input type="password" placeholder="Password">
+<button class="btn" onclick="go('dashboard')">Log in</button>
+<button class="link" onclick="alertBox('We would send an SMS code to reset your password.')">Forgot password</button><br>
+<button class="link" onclick="go('register')">New here? Register</button>
+<p class="note" id="msg"></p>
+</section>
+
+<section class="screen" id="dashboard">
+<h1>Need help?</h1><p class="sub">Tap once. You have 5 seconds to cancel.</p>
+<div class="grid">
+<button class="big c-police" onclick="start('Police','police')">Police</button>
+<button class="big c-medical" onclick="start('Medical','medical')">Medical</button>
+<button class="big c-fire" onclick="start('Fire','fire')">Fire</button>
+<button class="big c-dv" onclick="start('Domestic Violence','dv')">Domestic Violence<small>Quiet alert</small></button>
+</div>
+<p class="note">Domestic Violence alerts go only to police and your trusted contacts, never to neighbours.</p>
+</section>
+
+<section class="screen" id="countdown">
+<h1 class="center" id="cdTitle">Sending alert</h1>
+<div class="count" id="cdNum">5</div>
+<p class="sub center" id="cdNote">The alert is sent when this reaches zero.</p>
+<button class="btn alt" style="padding:26px;font-size:20px" onclick="cancel()">Cancel</button>
+</section>
+
+<section class="screen" id="sent">
+<h1>Help has been alerted</h1>
+<p class="sub"><span class="tag" id="sentTag"></span></p>
+<div class="card" id="sentWho"></div>
+<button class="btn" onclick="alertBox('This would call the emergency service.')">Call emergency services</button>
+<button class="btn alt" onclick="go('dashboard')">I’m safe</button>
+<p class="note" id="msg2"></p>
+</section>
+
+<section class="screen" id="received">
+<h1>Alert near you</h1>
+<p class="sub">Someone close by needs help.</p>
+<div class="card"><span class="tag c-fire">Fire</span>
+<p style="font-size:20px;margin:12px 0 4px"><b>About 150 m away</b></p>
+<p class="note" style="margin:0">Only the approximate distance is shown, never the exact location.</p></div>
+<div class="card"><b>Stay safe. Call for help. Do not approach.</b></div>
+<button class="btn" onclick="alertBox('This would call the emergency service.')">Call emergency services</button>
+<button class="btn alt" onclick="go('dashboard')">I’m safe</button>
+<p class="note" id="msg3"></p>
+</section>
+
+<section class="screen" id="contacts">
+<h1>Trusted contacts</h1>
+<p class="sub">People who get your Domestic Violence alerts. Up to 5.</p>
+<div class="card" id="list"></div>
+<label>Name</label><input id="cn" placeholder="Name">
+<label>Phone number</label><input id="cp" type="tel" placeholder="Phone number">
+<button class="btn" onclick="addContact()">Add contact</button>
+<p class="note" id="cmsg">They get an SMS telling them they were added, and can decline.</p>
+</section>
+</main>
+<script>
+var screens=[["register","Register"],["login","Login"],["dashboard","Dashboard"],["sent","Alert sent"],["received","Neighbour view"],["contacts","Trusted contacts"]];
+var tabs=document.getElementById("tabs"),timer=null,current={};
+screens.forEach(function(s){var b=document.createElement("button");b.textContent=s[1];b.id="t-"+s[0];b.onclick=function(){go(s[0])};tabs.appendChild(b)});
+function go(id){
+ clearInterval(timer);
+ document.querySelectorAll(".screen").forEach(function(e){e.classList.remove("on")});
+ document.getElementById(id).classList.add("on");
+ document.querySelectorAll(".tabs button").forEach(function(b){b.classList.remove("on")});
+ var t=document.getElementById("t-"+id);if(t)t.classList.add("on");
+ if(id==="sent"&&!current.name){showSent("Police","police")}
+ window.scrollTo(0,0);
+}
+function alertBox(text){["msg","msg2","msg3"].forEach(function(i){document.getElementById(i).textContent=""});
+ var el=document.querySelector(".screen.on .note:last-of-type");if(el)el.textContent=text}
+function start(name,cls){
+ current={name:name,cls:cls};var n=5;
+ document.getElementById("cdNum").textContent=n;
+ document.getElementById("cdTitle").textContent=name+" alert";
+ document.getElementById("cdNote").textContent=cls==="dv"?"Quiet countdown, no sound. The alert is sent at zero.":"The alert is sent when this reaches zero.";
+ go("countdown");
+ timer=setInterval(function(){n--;document.getElementById("cdNum").textContent=n;if(n<=0){clearInterval(timer);showSent(name,cls)}},1000);
+}
+function cancel(){clearInterval(timer);current={};go("dashboard")}
+function showSent(name,cls){
+ current={name:name,cls:cls};
+ var tag=document.getElementById("sentTag");tag.textContent=name;tag.className="tag c-"+cls;
+ var who=cls==="dv"?["Police","Your trusted contacts"]:["The emergency service","People within 200 m"];
+ document.getElementById("sentWho").innerHTML="<b>Alerted</b>"+who.map(function(w){return '<div class="who">'+w+'</div>'}).join("");
+ document.querySelectorAll(".screen").forEach(function(e){e.classList.remove("on")});
+ document.getElementById("sent").classList.add("on");
+ document.querySelectorAll(".tabs button").forEach(function(b){b.classList.remove("on")});
+ document.getElementById("t-sent").classList.add("on");
+}
+var contacts=[{n:"Nomsa",p:"082 111 2222"}];
+function draw(){
+ var l=document.getElementById("list");
+ l.innerHTML=contacts.length?contacts.map(function(c,i){return '<div class="who"><b>'+c.n+'</b> · '+c.p+' <button class="link" onclick="rm('+i+')">Remove</button></div>'}).join(""):"No contacts yet. Add someone you trust.";
+}
+function rm(i){contacts.splice(i,1);draw()}
+function addContact(){
+ var n=document.getElementById("cn").value.trim(),p=document.getElementById("cp").value.trim(),m=document.getElementById("cmsg");
+ if(!n||!p){m.textContent="Enter a name and a phone number.";return}
+ if(contacts.length>=5){m.textContent="You can add up to 5 trusted contacts.";return}
+ contacts.push({n:n,p:p});document.getElementById("cn").value="";document.getElementById("cp").value="";
+ m.textContent="Contact added. They would get an SMS and can decline.";draw();
+}
+draw();go("register");
+</script>
+</body>
+</html>
