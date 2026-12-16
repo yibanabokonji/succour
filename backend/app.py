@@ -3,7 +3,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from werkzeug.security import generate_password_hash, check_password_hash
 
-from alerts import create_alert, is_nearby, who_to_alert
+from models import Alert, Base, TrustedContact, User
 
 app = Flask(__name__)
 
@@ -126,6 +126,37 @@ def nearby_alerts():
     session.close()
 
     return jsonify({"alerts": results}), 200
+@app.route("/contacts", methods=["POST"])
+def add_contact():
+    data = request.get_json() or {}
+
+    for field in ["user_id", "name", "phone"]:
+        if not data.get(field):
+            return jsonify({"error": f"{field} is required"}), 400
+
+    session = Session()
+    user = session.get(User, data["user_id"])
+
+    if user is None:
+        session.close()
+        return jsonify({"error": "User not found"}), 404
+
+    count = session.query(TrustedContact).filter_by(user_id=user.id).count()
+    if count >= 5:
+        session.close()
+        return jsonify({"error": "You can add up to 5 trusted contacts"}), 400
+
+    contact = TrustedContact(
+        user_id=user.id,
+        name=data["name"],
+        phone=data["phone"],
+    )
+    session.add(contact)
+    session.commit()
+    contact_id = contact.id
+    session.close()
+
+    return jsonify({"message": "Contact added", "contact_id": contact_id}), 201
 
 if __name__ == "__main__":
     app.run(debug=True)
