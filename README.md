@@ -14,6 +14,13 @@ A community emergency alert app that works hand in hand with emergency services 
 - Tap and 5-second countdown with a Cancel button to prevent false alarms
 - Only the approximate distance is shared with neighbours
 - Domestic violence alerts go only to police and trusted contacts, never to neighbours
+## Project files
+
+- `docs/` has the screen notes and the database plan
+- `backend/models.py` has the database tables
+- `backend/app.py` has register, login and send alert
+- `backend/alerts.py` decides who gets each alert
+- `backend/requirements.txt` lists the libraries needed
 
 ## Tech
 
