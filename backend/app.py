@@ -157,6 +157,29 @@ def add_contact():
     session.close()
 
     return jsonify({"message": "Contact added", "contact_id": contact_id}), 201
+@app.route("/contacts/<int:contact_id>", methods=["DELETE"])
+def remove_contact(contact_id):
+    user_id = request.args.get("user_id", type=int)
+
+    if user_id is None:
+        return jsonify({"error": "user_id is required"}), 400
+
+    session = Session()
+    contact = (
+        session.query(TrustedContact)
+        .filter_by(id=contact_id, user_id=user_id)
+        .first()
+    )
+
+    if contact is None:
+        session.close()
+        return jsonify({"error": "Contact not found"}), 404
+
+    session.delete(contact)
+    session.commit()
+    session.close()
+
+    return jsonify({"message": "Contact removed"}), 200
 
 if __name__ == "__main__":
     app.run(debug=True)
