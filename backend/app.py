@@ -3,7 +3,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from werkzeug.security import generate_password_hash, check_password_hash
 
-from alerts import create_alert, who_to_alert
+from alerts import create_alert, is_nearby, who_to_alert
 
 app = Flask(__name__)
 
@@ -96,5 +96,36 @@ def send_alert():
     return jsonify(
         {"message": "Alert sent", "alert_id": alert_id, "alerting": recipients}
     ), 201
+@app.route("/nearby", methods=["GET"])
+def nearby_alerts():
+    from datetime import datetime, timedelta
+
+    user_id = request.args.get("user_id", type=int)
+    lat = request.args.get("lat", type=float)
+    lon = request.args.get("lon", type=float)
+
+    if user_id is None or lat is None or lon is None:
+        return jsonify({"error": "user_id, lat and lon are required"}), 400
+
+    since = datetime.utcnow() - timedelta(hours=1)
+
+    session = Session()
+    alerts = (
+        session.query(Alert)
+        .filter(Alert.status == "sent")
+        .filter(Alert.type != "Domestic Violence")
+        .filter(Alert.user_id != user_id)
+        .filter(Alert.created_at >= since)
+        .all()
+    )
+
+    results = []
+    for alert in alerts:
+        if is_nearby(alert, lat, lon):
+            results.append({"alert_id": alert.id, "type": alert.type})
+    session.close()
+
+    return jsonify({"alerts": results}), 200
+
 if __name__ == "__main__":
     app.run(debug=True)
