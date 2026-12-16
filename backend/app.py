@@ -157,6 +157,7 @@ def add_contact():
     session.add(contact)
     session.commit()
     contact_id = contact.id
+    notify_added_contact(data["name"], data["phone"], user.name
     session.close()
 
     return jsonify({"message": "Contact added", "contact_id": contact_id}), 201
