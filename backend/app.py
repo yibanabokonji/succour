@@ -3,7 +3,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from werkzeug.security import generate_password_hash, check_password_hash
 
-from models import Alert, Base, TrustedContact, User
+from notifications import notify_added_contact, notify_trusted_contacts
 
 app = Flask(__name__)
 
@@ -88,8 +88,11 @@ def send_alert():
     except ValueError as error:
         session.close()
         return jsonify({"error": str(error)}), 400
-
+  
     recipients = who_to_alert(data["type"], user)
+    if "trusted_contacts" in recipients:
+        contacts = session.query(TrustedContact).filter_by(user_id=user.id).all()
+        notify_trusted_contacts(contacts, data["type"], user.home_area)
     alert_id = alert.id
     session.close()
 
