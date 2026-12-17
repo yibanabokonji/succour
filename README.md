@@ -16,7 +16,7 @@ A community emergency alert app that works hand in hand with emergency services 
 - Domestic violence alerts go only to police and trusted contacts, never to neighbours
 ## Try the mockup
 
-[Open the Succour mockup](https://claude.ai/artifact/BHUZA1i6JoWu53Yfm7u9xY)
+[Open the Succour mockup](https://yibanabokonji.github.io/succour/Succour%20mockup.html)
 
 ## What works so far
 
